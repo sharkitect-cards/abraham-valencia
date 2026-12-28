@@ -260,6 +260,7 @@
     document.querySelectorAll("[data-es]").forEach(function(el){
       el.innerHTML = (l === "en") ? el.getAttribute("data-en") : el.getAttribute("data-es");
     });
+    document.querySelectorAll("[data-al-es]").forEach(function(el){ el.setAttribute("aria-label", el.getAttribute(l === "en" ? "data-al-en" : "data-al-es")); });
     document.getElementById("wa").href = WA[l];
     document.getElementById("lang-es").classList.toggle("on", l === "es");
     document.getElementById("lang-en").classList.toggle("on", l === "en");
@@ -321,7 +322,7 @@
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeForm()">
   <form class="sh" id="tripForm" novalidate>
     <div class="sh-top"><h2 data-es="Solicitar mi viaje" data-en="Request my trip">Solicitar mi viaje</h2>
-      <button type="button" class="x" onclick="closeForm()" aria-label="Cerrar">&times;</button></div>
+      <button type="button" class="x" onclick="closeForm()" aria-label="Cerrar" data-al-es="Cerrar" data-al-en="Close">&times;</button></div>
     <p class="sh-sub" data-es="Llénalo en un minuto. Se abre WhatsApp con tu mensaje listo para Abraham; tú lo envías." data-en="It takes a minute. WhatsApp opens with your message ready for Abraham; you send it.">Llénalo en un minuto. Se abre WhatsApp con tu mensaje listo para Abraham; tú lo envías.</p>
     <label><span data-es="Tu nombre" data-en="Your name">Tu nombre</span><input id="f-name" name="name" autocomplete="name" required></label>
     <div class="two dates">
@@ -346,7 +347,7 @@
 <div class="sheet" id="appSheet" onclick="if(event.target===this)this.classList.remove('on')">
   <div class="sh">
     <div class="sh-top"><h2 data-es="Tenla como app" data-en="Keep it as an app">Tenla como app</h2>
-      <button type="button" class="x" onclick="document.getElementById('appSheet').classList.remove('on')" aria-label="Cerrar">&times;</button></div>
+      <button type="button" class="x" onclick="document.getElementById('appSheet').classList.remove('on')" aria-label="Cerrar" data-al-es="Cerrar" data-al-en="Close">&times;</button></div>
     <ol class="steps steps-ios">
       <li><span data-es="En Safari, toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba)." data-en="In Safari, tap the <b>Share</b> button (the square with the arrow pointing up).">En Safari, toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba).</span></li>
       <li><span data-es="Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>." data-en="Choose <b>Add to Home Screen</b>, then tap <b>Add</b>.">Elige <b>Agregar a inicio</b> y toca <b>Agregar</b>.</span></li>
@@ -394,6 +395,7 @@
   /* service worker: lets Chrome on Android offer its own one-tap "Install app" from our button */
   if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
   function installApp(){ if(installEvt){ installEvt.prompt(); installEvt = null; } else { document.getElementById("appSheet").classList.add("on"); } }
+  setLang(LANG);   /* the form is on the page now: show it in the saved language */
 </script>
 </body>
 </html>

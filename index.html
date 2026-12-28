@@ -257,6 +257,7 @@
     document.querySelectorAll("[data-es]").forEach(function(el){
       el.innerHTML = (l === "en") ? el.getAttribute("data-en") : el.getAttribute("data-es");
     });
+    document.querySelectorAll("[data-al-es]").forEach(function(el){ el.setAttribute("aria-label", el.getAttribute(l === "en" ? "data-al-en" : "data-al-es")); });
     document.getElementById("wa").href = WA[l];
     document.getElementById("lang-es").classList.toggle("on", l === "es");
     document.getElementById("lang-en").classList.toggle("on", l === "en");
