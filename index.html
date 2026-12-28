@@ -148,7 +148,9 @@
       color:var(--ink);background:#fff;border:1.5px solid #c9cfdc;border-radius:10px;padding:11px 12px;min-height:48px}
   .sh input:focus,.sh select:focus,.sh textarea:focus{outline:3px solid rgba(10,98,113,.35);border-color:var(--teal)}
   .sh input:disabled{opacity:.45}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .two input,.two select{min-width:0}
+  @media (max-width:380px){.two.dates{grid-template-columns:minmax(0,1fr);gap:0}}
   .chk{display:flex!important;align-items:center;gap:10px;min-height:40px}
   .chk input{width:20px;height:20px;accent-color:var(--teal)}
   fieldset{border:0;margin-top:14px}
